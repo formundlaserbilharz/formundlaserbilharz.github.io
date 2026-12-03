@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="3D-Druck, CNC-Frästeile aus Holz, Laserschneiden, Gravuren, Plotten und technische Bauzeichnungen. Einzelstücke und Kleinserien von Form und Laser Bilharz."
+    />
+    <title>
+      Form & Laser Bilharz | 3D-Druck, CNC, Laser &amp; Bauzeichnungen
+    </title>
+    <style>
+      :root {
+        --bp: #17325c;
+        --bp2: #0f2444;
+        --line: rgba(255, 255, 255, 0.18);
+        --ink: #16202e;
+        --bg: #f2f4f7;
+        --card: #fff;
+        --mut: #5b6677;
+        --acc: #f0b429;
+        --bd: #d5dbe4;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --ink: #e8edf4;
+          --bg: #0c1626;
+          --card: #13233b;
+          --mut: #9aa8bd;
+          --bd: #26395a;
+        }
+      }
+      :root[data-theme="dark"] {
+        --ink: #e8edf4;
+        --bg: #0c1626;
+        --card: #13233b;
+        --mut: #9aa8bd;
+        --bd: #26395a;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+        scroll-behavior: smooth;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 1.05rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+        font-weight: 700;
+        line-height: 1.05;
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--acc);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header.top {
+        background: var(--bp2);
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      header.top .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+        gap: 16px;
+      }
+      .logo {
+        font: 700 1.4rem "Arial Narrow", "Helvetica Neue", sans-serif;
+        text-decoration: none;
+        letter-spacing: 0.02em;
+      }
+      nav {
+        display: flex;
+        gap: 18px;
+        font-size: 0.95rem;
+      }
+      nav a {
+        text-decoration: none;
+        opacity: 0.85;
+      }
+      nav a:hover {
+        opacity: 1;
+      }
+      .hero {
+        background: var(--bp);
+        color: #fff;
+        background-image: linear-gradient(var(--line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size: 32px 32px;
+        padding: 64px 0 56px;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 7vw, 4.8rem);
+      }
+      .hero p {
+        max-width: 34ch;
+        font-size: 1.2rem;
+        color: #d6e0f0;
+        margin: 18px 0 26px;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--acc);
+        color: #1a1a1a;
+        font-weight: 600;
+        padding: 13px 24px;
+        border-radius: 3px;
+        text-decoration: none;
+        border: 0;
+        font-size: 1rem;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn:hover {
+        filter: brightness(1.07);
+      }
+      .hero svg {
+        width: 100%;
+        height: auto;
+      }
+      section {
+        padding: 68px 0;
+      }
+      section h2 {
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        margin-bottom: 10px;
+      }
+      .lead {
+        color: var(--mut);
+        max-width: 56ch;
+        margin: 0 0 34px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--bd);
+        padding: 24px;
+        border-radius: 3px;
+        border-top: 4px solid var(--bp);
+      }
+      .card h3 {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+      }
+      .card p {
+        margin: 0 0 12px;
+      }
+      .mat {
+        font-size: 0.92rem;
+        color: var(--mut);
+        border-top: 1px dashed var(--bd);
+        padding-top: 10px;
+        margin: 0;
+      }
+      .ablauf {
+        background: var(--card);
+        border-block: 1px solid var(--bd);
+      }
+      ol.steps {
+        list-style: none;
+        counter-reset: s;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 26px;
+      }
+      ol.steps li {
+        counter-increment: s;
+        padding-left: 50px;
+        position: relative;
+      }
+      ol.steps li::before {
+        content: counter(s);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 36px;
+        height: 36px;
+        border: 2px solid var(--acc);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font: 700 1.1rem "Arial Narrow", "Helvetica Neue", sans-serif;
+      }
+      ol.steps b {
+        display: block;
+        font-family: "Arial Narrow", "Helvetica Neue", sans-serif;
+        font-size: 1.3rem;
+      }
+      form {
+        display: grid;
+        gap: 14px;
+        max-width: 560px;
+      }
+      label {
+        display: grid;
+        gap: 5px;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        padding: 11px 12px;
+        border: 1px solid var(--bd);
+        border-radius: 3px;
+        background: var(--card);
+        color: var(--ink);
+        width: 100%;
+      }
+      textarea {
+        min-height: 130px;
+        resize: vertical;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      footer {
+        background: var(--bp2);
+        color: #c3d0e6;
+        padding: 28px 0 calc(28px + env(safe-area-inset-bottom, 0px));
+        font-size: 0.92rem;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      @media (max-width: 760px) {
+        .hero .wrap {
+          grid-template-columns: 1fr;
+        }
+        nav {
+          display: none;
+        }
+        .cols {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 44px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="#top">Form & Laser Bilharz</a>
+        <nav aria-label="Hauptmenü">
+          <a href="#leistungen">Leistungen</a><a href="#ablauf">Ablauf</a
+          ><a href="#anfrage">Anfrage</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <div class="wrap">
+          <div>
+            <h1>Vom Entwurf zum fertigen Teil.</h1>
+            <p>
+              3D-Druck, CNC-Frästeile aus Holz, Laser, Gravuren, Plots und
+              technische Bauzeichnungen aus einer Werkstatt.
+            </p>
+            <a class="btn" href="#anfrage">Angebot anfragen</a>
+          </div>
+          <svg
+            viewBox="0 0 400 300"
+            role="img"
+            aria-label="Technische Zeichnung einer Platte mit Bohrungen und Maßlinien"
+          >
+            <g fill="none" stroke="#fff" stroke-width="1.6">
+              <rect x="70" y="60" width="260" height="160" rx="12" />
+              <circle cx="110" cy="100" r="12" />
+              <circle cx="290" cy="100" r="12" />
+              <circle cx="110" cy="180" r="12" />
+              <circle cx="290" cy="180" r="12" />
+              <circle cx="200" cy="140" r="34" />
+              <path
+                d="M200 96v88M156 140h88"
+                stroke-dasharray="8 4 2 4"
+                stroke-width="1"
+              />
+            </g>
+            <g stroke="#f0b429" stroke-width="1.2" fill="none">
+              <path
+                d="M70 250h260M70 243v14M330 243v14M40 60v160M33 60h14M33 220h14"
+              />
+            </g>
+            <g
+              fill="#f0b429"
+              font-family="sans-serif"
+              font-size="14"
+              text-anchor="middle"
+            >
+              <text x="200" y="243">260</text>
+              <text x="28" y="145" transform="rotate(-90 28 145)">160</text>
+              <text x="318" y="128" fill="#fff" text-anchor="start">Ø68</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <section id="leistungen">
+        <div class="wrap">
+          <h2>Leistungen</h2>
+          <p class="lead">
+            Einzelstücke und Kleinserien, für Privatkunden, Handwerk und
+            Entwickler.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <h3>3D-Druck</h3>
+              <p>
+                Prototypen, Ersatzteile, Gehäuse und Halterungen nach deiner
+                Datei oder deiner Skizze.
+              </p>
+              <p class="mat">
+                PLA, PETG, ASA, TPU · Dateien als STL, 3MF oder STEP
+              </p>
+            </article>
+            <article class="card">
+              <h3>Holz-CNC-Frästeile</h3>
+              <p>
+                Präzise gefräste Platten, Nuten, Taschen und Konturen für Möbel,
+                Modellbau und Ausbau.
+              </p>
+              <p class="mat">
+                Multiplex, MDF, Massivholz, Hartholz · Dateien als DXF oder SVG
+              </p>
+            </article>
+            <article class="card">
+              <h3>Laserschneiden</h3>
+              <p>
+                Saubere Zuschnitte und feine Details in Holz, Acryl und Karton.
+              </p>
+              <p class="mat">
+                Birkensperrholz, Acryl, Leder, Papier · DXF, SVG, AI
+              </p>
+            </article>
+            <article class="card">
+              <h3>Gravuren</h3>
+              <p>
+                Namen, Logos, Schilder und Fotogravuren auf Holz, Metall, Glas
+                und Kunststoff.
+              </p>
+              <p class="mat">
+                Holz, Schiefer, eloxiertes Alu, Glas · SVG, PNG, PDF
+              </p>
+            </article>
+            <article class="card">
+              <h3>Plotten</h3>
+              <p>
+                Schneideplot für Folien und Beschriftungen sowie Zeichenplot für
+                Pläne und Schablonen.
+              </p>
+              <p class="mat">
+                Vinyl, Flexfolie, Papier · bis Plotterbreite auf Anfrage
+              </p>
+            </article>
+            <article class="card">
+              <h3>Technische Bauzeichnungen</h3>
+              <p>
+                Maßstäbliche Pläne, Werkstattzeichnungen und Ansichten nach
+                Aufmaß, Skizze oder Foto.
+              </p>
+              <p class="mat">
+                Grundriss, Schnitt, Detail · Lieferung als PDF und DXF
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ablauf" id="ablauf">
+        <div class="wrap">
+          <h2>So läuft es ab</h2>
+          <p class="lead">
+            Ohne Datei geht es auch: Eine Skizze oder ein Foto mit Maßen reicht
+            für den Start.
+          </p>
+          <ol class="steps">
+            <li>
+              <b>Anfrage senden</b>Beschreibe Teil, Material und Stückzahl.
+            </li>
+            <li>
+              <b>Angebot erhalten</b>Du bekommst Preis und Lieferzeit, bevor es
+              losgeht.
+            </li>
+            <li>
+              <b>Fertigung</b>Ich baue dein Teil und melde mich bei Rückfragen.
+            </li>
+            <li>
+              <b>Abholung oder Versand</b>Du holst ab oder bekommst es verpackt
+              geliefert.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="anfrage">
+        <div class="wrap">
+          <h2>Anfrage senden</h2>
+          <p class="lead">
+            Dein E-Mail-Programm öffnet sich mit einer fertigen Nachricht.
+            Dateien hängst du dort an.
+          </p>
+          <form id="f">
+            <div class="cols">
+              <label
+                >Name<input name="name" required autocomplete="name"
+              /></label>
+              <label
+                >E-Mail<input
+                  name="mail"
+                  type="email"
+                  required
+                  autocomplete="email"
+              /></label>
+            </div>
+            <label
+              >Leistung
+              <select name="svc">
+                <option>3D-Druck</option>
+                <option>Holz-CNC-Frästeile</option>
+                <option>Laserschneiden</option>
+                <option>Gravur</option>
+                <option>Plotten</option>
+                <option>Technische Bauzeichnung</option>
+                <option>Weiß ich noch nicht</option>
+              </select></label
+            >
+            <label
+              >Beschreibung<textarea
+                name="msg"
+                required
+                placeholder="Was soll entstehen? Maße, Material, Stückzahl, Wunschtermin"
+              ></textarea>
+            </label>
+            <button class="btn" type="submit">Anfrage vorbereiten</button>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--mut)">
+              Es werden keine Daten an diese Website übertragen. Hinweise zur
+              Verarbeitung findest du in der
+              <a href="datenschutz.html">Datenschutzerklärung</a>.
+            </p>
+          </form>
+          <p style="margin: 18px 0 0; max-width: 560px">
+            Oder schreib mir direkt eine E-Mail an
+            <a id="mailfallback" href="#anfrage"></a>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Form und Laser Bilharz</span>
+        <span
+          ><a href="impressum.html">Impressum</a> ·
+          <a href="datenschutz.html">Datenschutz</a></span
+        >
+      </div>
+    </footer>
+
+    <script>
+      var MAIL = "formundlaserbilharz@online.de";
+      var mf = document.getElementById("mailfallback");
+      mf.href = "mailto:" + MAIL;
+      mf.textContent = MAIL;
+      document.getElementById("f").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var d = new FormData(e.target);
+        var body =
+          "Name: " +
+          d.get("name") +
+          "\nE-Mail: " +
+          d.get("mail") +
+          "\nLeistung: " +
+          d.get("svc") +
+          "\n\n" +
+          d.get("msg");
+        location.href =
+          "mailto:" +
+          MAIL +
+          "?subject=" +
+          encodeURIComponent("Anfrage: " + d.get("svc")) +
+          "&body=" +
+          encodeURIComponent(body);
+      });
+    </script>
+  </body>
+</html>

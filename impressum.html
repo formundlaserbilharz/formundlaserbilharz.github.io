@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Impressum | Form & Laser Bilharz</title>
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        --bp2: #0f2444;
+        --ink: #16202e;
+        --bg: #f2f4f7;
+        --card: #fff;
+        --mut: #5b6677;
+        --acc: #f0b429;
+        --bd: #d5dbe4;
+        box-sizing: border-box;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #e8edf4;
+          --bg: #0c1626;
+          --card: #13233b;
+          --mut: #9aa8bd;
+          --bd: #26395a;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 1.05rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: "Arial Narrow", "Helvetica Neue Condensed", sans-serif;
+        font-weight: 700;
+        line-height: 1.1;
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--acc);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      header.top {
+        background: var(--bp2);
+        color: #fff;
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      header.top .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+        gap: 16px;
+      }
+      .logo {
+        font: 700 1.4rem "Arial Narrow", "Helvetica Neue", sans-serif;
+        text-decoration: none;
+        letter-spacing: 0.02em;
+      }
+      header.top a.back {
+        font-size: 0.95rem;
+        opacity: 0.85;
+        text-decoration: none;
+      }
+      header.top a.back:hover {
+        opacity: 1;
+      }
+      main {
+        padding: 48px 0 64px;
+      }
+      article {
+        max-width: 760px;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 6vw, 3.4rem);
+        margin-bottom: 24px;
+      }
+      h2 {
+        font-size: 1.7rem;
+        margin: 36px 0 8px;
+      }
+      p,
+      li {
+        margin: 0 0 12px;
+      }
+      ul {
+        padding-left: 1.2rem;
+      }
+      mark {
+        background: var(--acc);
+        color: #1a1a1a;
+        padding: 0 4px;
+        border-radius: 2px;
+      }
+      .hint {
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-left: 4px solid var(--acc);
+        padding: 14px 18px;
+        border-radius: 3px;
+        font-size: 0.95rem;
+        color: var(--mut);
+      }
+      footer {
+        background: var(--bp2);
+        color: #c3d0e6;
+        padding: 28px 0 calc(28px + env(safe-area-inset-bottom, 0px));
+        font-size: 0.92rem;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="logo" href="index.html">Form & Laser Bilharz</a>
+        <a class="back" href="index.html">Zur Startseite</a>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <article>
+          <h1>Impressum</h1>
+
+          <h2>Angaben gemäß § 5 DDG</h2>
+          <p>
+            Form und Laser Bilharz<br />
+            Inhaber/in: Timo Bilharz<br />
+            Rheinstraße 19a<br />
+            79336 Herbolzheim
+          </p>
+
+          <h2>Kontakt</h2>
+          <p>
+            E-Mail: formundlaserbilharz@online.de<br />
+            Telefon: 01523/2750502
+          </p>
+
+          <h2>Umsatzsteuer</h2>
+          Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.
+          </p>
+
+          <h2>Verbraucherstreitbeilegung</h2>
+          <p>
+            Ich bin nicht bereit und nicht verpflichtet, an
+            Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle
+            teilzunehmen.
+          </p>
+
+          <h2>Haftung für Links</h2>
+          <p>
+            Diese Seite enthält keine Links auf fremde Inhalte. Sollte sich das
+            ändern, hafte ich nur für Inhalte, die ich selbst bereitstelle, und
+            prüfe verlinkte Seiten bei Hinweisen auf Rechtsverstöße.
+          </p>
+
+        </article>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© 2026 Form und Laser Bilharz</span>
+        <span
+          ><a href="impressum.html">Impressum</a> ·
+          <a href="datenschutz.html">Datenschutz</a></span
+        >
+      </div>
+    </footer>
+  </body>
+</html>
